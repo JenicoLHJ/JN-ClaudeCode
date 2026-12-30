@@ -3,6 +3,11 @@
 All notable changes to this project are documented here.
 Releases double as the OTA upgrade channel (see `scripts/release.sh`).
 
+## [1.0.4] — 2026-12-30
+
+### Changed
+- Production hardening: bundled CA store so server-side GitHub OTA heartbeat verifies TLS, interface-bound FTP helper, favicon.ico
+
 ## [1.0.3] — 2026-12-30
 
 ### Changed

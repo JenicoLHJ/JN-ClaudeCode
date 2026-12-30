@@ -50,8 +50,7 @@ if (!($cache["data"] !== null && $age < $ttl)) {
     if (!empty($cache["etag"])) $headers[] = "If-None-Match: " . $cache["etag"];
 
     $respHeaders = [];
-    $ch = curl_init($url);
-    curl_setopt_array($ch, [
+    $ch = jn_curl($url, [
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_TIMEOUT        => 15,
         CURLOPT_CONNECTTIMEOUT => 8,

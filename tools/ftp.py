@@ -1,28 +1,62 @@
 #!/usr/bin/env python3
-"""JN-ClaudeCode FTP helper. Credentials read from tools/ftp.json (gitignored)."""
-import ftplib, os, sys, json, stat, posixpath
+"""JN-ClaudeCode FTP helper.
+
+Credentials live in tools/ftp.json (gitignored).
+Optional "iface" key binds all sockets to a physical interface
+(IP_BOUND_IF), which bypasses local VPN tools that transparently
+proxy TCP and break FTP data channels.
+"""
+import ftplib, os, sys, json, posixpath, socket, struct
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+_IFACE = None
+_ORIG_CREATE = socket.create_connection
+
+
+def _bound_create_connection(address, timeout=None, source_address=None):
+    if not _IFACE:
+        return _ORIG_CREATE(address, timeout, source_address)
+    host, port = address
+    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    if timeout is not None:
+        s.settimeout(timeout)
+    s.setsockopt(socket.IPPROTO_IP, 25, struct.pack("I", socket.if_nametoindex(_IFACE)))
+    try:
+        s.connect((host, port))
+    except Exception:
+        s.close()
+        raise
+    return s
+
 
 def load_cfg():
     with open(os.path.join(HERE, "ftp.json"), encoding="utf-8") as f:
         return json.load(f)
 
+
 def connect():
+    global _IFACE
     cfg = load_cfg()
+    _IFACE = cfg.get("iface") or None
+    socket.create_connection = _bound_create_connection if _IFACE else _ORIG_CREATE
     f = ftplib.FTP(cfg["host"], timeout=cfg.get("timeout", 30))
     f.login(cfg["user"], cfg["passwd"])
     f.encoding = "utf-8"
+    try:
+        f.trust_server_pasv_ipv4_address = False  # always use the control host (public IP)
+    except Exception:
+        pass
     return f
 
+
 def try_list(f, path):
-    """Try passive then active listing; return lines."""
     try:
         f.set_pasv(True)
-        return f.nlist(path or "/")
+        return f.nlst(path or "/")
     except ftplib.all_errors:
         f.set_pasv(False)
-        return f.nlist(path or "/")
+        return f.nlst(path or "/")
+
 
 def ensure_dirs(f, remotedir):
     parts = [p for p in remotedir.split("/") if p]
@@ -35,6 +69,7 @@ def ensure_dirs(f, remotedir):
             f.mkd(cur)
             f.cwd(cur)
 
+
 def upload_dir(f, localdir, remotedir):
     ensure_dirs(f, remotedir)
     n = 0
@@ -42,7 +77,7 @@ def upload_dir(f, localdir, remotedir):
         rel = os.path.relpath(root, localdir)
         rdir = remotedir if rel == "." else posixpath.join(remotedir, rel.replace(os.sep, "/"))
         ensure_dirs(f, rdir)
-        for name in files:
+        for name in sorted(files):
             lp = os.path.join(root, name)
             rp = posixpath.join(rdir, name)
             with open(lp, "rb") as fh:
@@ -50,6 +85,7 @@ def upload_dir(f, localdir, remotedir):
             n += 1
             print("PUT", rp)
     return n
+
 
 def main():
     cmd = sys.argv[1]
@@ -82,20 +118,10 @@ def main():
             f.delete(sys.argv[2]); print("RM", sys.argv[2])
         except ftplib.error_perm as e:
             print("RM-FAIL", e)
-    elif cmd == "rmdir":
-        def rmrf(p):
-            f.cwd(p)
-            for name in f.nlst():
-                full = posixpath.join(p, name)
-                try:
-                    f.cwd(full); rmrf(full); f.cwd(p); f.rmd(full)
-                except ftplib.error_perm:
-                    f.delete(full)
-            f.cwd(p)
-        rmrf(sys.argv[2]); print("RMDIRS", sys.argv[2])
     else:
         print("unknown cmd"); sys.exit(1)
     f.quit()
+
 
 if __name__ == "__main__":
     main()

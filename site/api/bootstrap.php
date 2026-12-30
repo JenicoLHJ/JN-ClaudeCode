@@ -41,6 +41,21 @@ session_set_cookie_params([
 session_name("JNCCSESS");
 session_start();
 
+/* ---------- TLS trust store ----------
+   The server PHP ships without a CA bundle (curl fails with
+   "unable to get local issuer certificate"), so we ship cacert.pem
+   next to this file and pin it on every outbound HTTPS call. */
+define("JN_CAINFO", is_file(__DIR__ . "/cacert.pem") ? (__DIR__ . "/cacert.pem") : "");
+
+function jn_curl(string $url, array $opts)
+{
+    $ch   = curl_init($url);
+    $base = [CURLOPT_SSL_VERIFYPEER => true, CURLOPT_SSL_VERIFYHOST => 2];
+    if (JN_CAINFO !== "") $base[CURLOPT_CAINFO] = JN_CAINFO;
+    curl_setopt_array($ch, $base + $opts);
+    return $ch;
+}
+
 /* ---------- helpers ---------- */
 function json_out(array $data, int $status = 200): void
 {
@@ -78,8 +93,7 @@ function safe_next(string $next): string
 
 function curl_post_json(string $url, array $payload, int $timeout = 20): array
 {
-    $ch = curl_init($url);
-    curl_setopt_array($ch, [
+    $ch = jn_curl($url, [
         CURLOPT_POST           => true,
         CURLOPT_POSTFIELDS     => json_encode($payload, JSON_UNESCAPED_UNICODE),
         CURLOPT_HTTPHEADER     => ["Content-Type: application/json", "Accept: application/json"],
@@ -96,8 +110,7 @@ function curl_post_json(string $url, array $payload, int $timeout = 20): array
 
 function curl_post_form(string $url, array $payload, int $timeout = 20): array
 {
-    $ch = curl_init($url);
-    curl_setopt_array($ch, [
+    $ch = jn_curl($url, [
         CURLOPT_POST           => true,
         CURLOPT_POSTFIELDS     => http_build_query($payload),
         CURLOPT_HTTPHEADER     => ["Accept: application/json"],
@@ -114,8 +127,7 @@ function curl_post_form(string $url, array $payload, int $timeout = 20): array
 
 function curl_get_bearer(string $url, string $token, int $timeout = 20): array
 {
-    $ch = curl_init($url);
-    curl_setopt_array($ch, [
+    $ch = jn_curl($url, [
         CURLOPT_HTTPHEADER     => ["Authorization: Bearer " . $token, "Accept: application/json"],
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_TIMEOUT        => $timeout,

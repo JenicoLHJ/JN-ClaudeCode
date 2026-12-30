@@ -29,8 +29,7 @@ function gh_release(string $api, string $repo, string $cacheKey): array
         $d = json_decode((string) file_get_contents($file), true);
         if (is_array($d)) return $d;
     }
-    $ch = curl_init($api . "/repos/" . $repo . "/releases/latest");
-    curl_setopt_array($ch, [
+    $ch = jn_curl($api . "/repos/" . $repo . "/releases/latest", [
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_TIMEOUT        => 15,
         CURLOPT_CONNECTTIMEOUT => 8,
