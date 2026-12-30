@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#FAF9F5">
+<meta name="description" content="Install CC Switch, enable Claude Code, sign in with Jinniu ID or e-mail code, and understand the 60-second GitHub OTA heartbeat.">
+<title>Documentation · JN-ClaudeCode</title>
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="docs">
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="index.html" aria-label="JN-ClaudeCode">
+      <svg viewBox="0 0 120 120" fill="none" aria-hidden="true"><g stroke="#B08D3E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 104 V54 C18 27 40 12 60 12 C80 12 102 27 102 54 V104"/><path d="M45 51 C36.5 45.5 32.5 35 34.5 26.5 C43 29 49 37 51 45.5"/><path d="M75 51 C83.5 45.5 87.5 35 85.5 26.5 C77 29 71 37 69 45.5"/><path d="M60 41 L73.5 49.5 V67.5 L60 79.5 L46.5 67.5 V49.5 Z"/><path d="M54 69.5 Q60 74 66 69.5"/></g><g fill="#B08D3E"><circle cx="54.3" cy="58" r="2.4"/><circle cx="65.7" cy="58" r="2.4"/></g></svg>
+      <span>
+        <span class="brand-name"><b data-i18n="brand.name">JN-ClaudeCode</b></span>
+        <span class="brand-sub" data-i18n="brand.tagline">Claude Code Gateway</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a class="nav-link" href="index.html" data-i18n="nav.home">Home</a>
+      <a class="nav-link" href="docs.html" data-i18n="nav.docs">Docs</a>
+      <a class="nav-link" href="index.html#download" data-i18n="nav.download">Download</a>
+      <a class="nav-link" href="console.html" data-i18n="nav.console">Console</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="lang" id="langWrap">
+        <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+          <span id="langCurrent">English</span>
+        </button>
+        <div class="lang-menu" id="langMenu" role="menu"></div>
+      </div>
+      <span id="navAuthSlot">
+        <button class="btn btn-ghost btn-sm" id="navSignIn" data-i18n="nav.login">Sign in</button>
+      </span>
+      <button class="nav-burger" id="navBurger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="drawer" id="drawer" aria-label="Mobile menu">
+  <button class="drawer-close" id="drawerClose" aria-label="Close">✕</button>
+  <a href="index.html" data-i18n="nav.home">Home</a>
+  <a href="docs.html" data-i18n="nav.docs">Docs</a>
+  <a href="index.html#download" data-i18n="nav.download">Download</a>
+  <a href="console.html" data-i18n="nav.console">Console</a>
+  <a href="#" id="drawerSignIn" data-i18n="nav.login">Sign in</a>
+</aside>
+
+<main>
+  <div class="page-head">
+    <div class="container">
+      <span class="eyebrow">JN-ClaudeCode</span>
+      <h1 class="section-title" data-i18n="meta.docs_title">Documentation</h1>
+      <p class="section-sub" data-i18n="meta.docs_desc">Guides and references</p>
+      <div class="rule-diamond"><i></i></div>
+    </div>
+  </div>
+
+  <div class="container docs-layout">
+    <nav class="docs-toc" aria-label="Table of contents">
+      <a href="#intro" data-i18n="docs.t1h">Introduction</a>
+      <a href="#install" data-i18n="docs.t2h">Install CC Switch</a>
+      <a href="#enable" data-i18n="docs.t3h">Enable Claude Code</a>
+      <a href="#auth" data-i18n="docs.t4h">Sign-in &amp; account</a>
+      <a href="#ota" data-i18n="docs.t5h">OTA over GitHub</a>
+      <a href="#faq" data-i18n="docs.t6h">FAQ</a>
+    </nav>
+
+    <article class="docs-content">
+      <h2 id="intro" data-i18n="docs.t1h">Introduction</h2>
+      <p data-i18n="docs.t1p1">JN-ClaudeCode is the all-in-one companion…</p>
+      <p data-i18n="docs.t1p2">This site is the official portal…</p>
+
+      <h2 id="install" data-i18n="docs.t2h">Install CC Switch</h2>
+      <p data-i18n="docs.t2p1">JN-ClaudeCode is built on CC Switch…</p>
+      <pre class="codeblock"><code># macOS / Linux
+bash client/jncc.sh install
+
+# Windows (PowerShell)
+.\client\jncc.ps1 install</code></pre>
+      <ul>
+        <li data-i18n="docs.t2l1">Windows: run CC-Switch-Setup.exe…</li>
+        <li data-i18n="docs.t2l2">macOS: open the .dmg…</li>
+        <li data-i18n="docs.t2l3">Linux: use the .AppImage or .deb…</li>
+      </ul>
+
+      <h2 id="enable" data-i18n="docs.t3h">Enable Claude Code</h2>
+      <p data-i18n="docs.t3p1">With CC Switch installed…</p>
+      <ul>
+        <li data-i18n="docs.t3l1">Install the Claude Code CLI (Node.js 18+)…</li>
+        <li data-i18n="docs.t3l2">In CC Switch pick a provider…</li>
+        <li data-i18n="docs.t3l3">Restart the terminal and run claude…</li>
+      </ul>
+      <pre class="codeblock"><code># verify the installation
+claude --version
+
+# guided setup: checks your environment, configures the provider
+bash client/jncc.sh enable</code></pre>
+      <div class="note"><b>Tip</b> — <span data-i18n="docs.t3note">The jncc enable command checks your environment…</span></div>
+
+      <h2 id="auth" data-i18n="docs.t4h">Sign-in &amp; account</h2>
+      <p data-i18n="docs.t4p1">The console, downloads and OTA tools require sign-in…</p>
+      <ul>
+        <li data-i18n="docs.t4l1">Jinniu ID — OAuth 2.0 via id.jnqj.net…</li>
+        <li data-i18n="docs.t4l2">E-mail verification code — 6-digit code…</li>
+      </ul>
+
+      <h2 id="ota" data-i18n="docs.t5h">OTA over GitHub</h2>
+      <p data-i18n="docs.t5p1">Every JN-ClaudeCode release is backed up to GitHub…</p>
+      <ul>
+        <li data-i18n="docs.t5l1">The site heartbeat checks GitHub Releases every 60 seconds…</li>
+        <li data-i18n="docs.t5l2">When a newer version appears…</li>
+        <li data-i18n="docs.t5l3">jncc update downloads the new release…</li>
+      </ul>
+      <pre class="codeblock"><code># watch GitHub Releases every 60 seconds and auto-update
+bash client/jncc.sh heartbeat</code></pre>
+
+      <h2 id="faq" data-i18n="docs.t6h">FAQ</h2>
+      <h3 data-i18n="docs.t6q1">Is JN-ClaudeCode open source?</h3>
+      <p data-i18n="docs.t6a1">Yes — MIT licensed…</p>
+      <h3 data-i18n="docs.t6q2">Which languages are supported?</h3>
+      <p data-i18n="docs.t6a2">Twelve, English by default…</p>
+      <h3 data-i18n="docs.t6q3">Where are my credentials stored?</h3>
+      <p data-i18n="docs.t6a3">Sessions are kept server-side…</p>
+      <h3 data-i18n="docs.t6q4">The OTA update failed?</h3>
+      <p data-i18n="docs.t6a4">Open the heartbeat feed in the console…</p>
+    </article>
+  </div>
+</main>
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <svg viewBox="0 0 120 120" fill="none" aria-hidden="true" style="width:26px;height:26px"><g stroke="#B08D3E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 104 V54 C18 27 40 12 60 12 C80 12 102 27 102 54 V104"/><path d="M45 51 C36.5 45.5 32.5 35 34.5 26.5 C43 29 49 37 51 45.5"/><path d="M75 51 C83.5 45.5 87.5 35 85.5 26.5 C77 29 71 37 69 45.5"/><path d="M60 41 L73.5 49.5 V67.5 L60 79.5 L46.5 67.5 V49.5 Z"/><path d="M54 69.5 Q60 74 66 69.5"/></g><g fill="#B08D3E"><circle cx="54.3" cy="58" r="2.4"/><circle cx="65.7" cy="58" r="2.4"/></g></svg>
+          <span class="brand-name"><b data-i18n="brand.name">JN-ClaudeCode</b></span>
+        </a>
+        <p class="footer-desc" data-i18n="footer.brand_desc">The Claude Code gateway from Jinniu Forum…</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title" data-i18n="footer.product">Product</div>
+        <a href="index.html#download" data-i18n="nav.download">Download</a>
+        <a href="docs.html" data-i18n="footer.r_docs">Documentation</a>
+        <a href="console.html" data-i18n="nav.console">Console</a>
+        <a href="https://github.com/JenicoLHJ/JN-ClaudeCode/releases" target="_blank" rel="noopener">GitHub Releases · OTA</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title" data-i18n="footer.resources">Resources</div>
+        <a href="https://github.com/farion1231/cc-switch" target="_blank" rel="noopener" data-i18n="footer.r_ccswitch">CC Switch official site</a>
+        <a href="https://id.jnqj.net" target="_blank" rel="noopener" data-i18n="footer.r_id">Jinniu ID</a>
+        <a href="https://mail.jnqj.net" target="_blank" rel="noopener" data-i18n="footer.r_mail">Jinniu Mail API</a>
+        <a href="https://github.com/JenicoLHJ/JN-ClaudeCode" target="_blank" rel="noopener" data-i18n="footer.r_github">GitHub repository</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title" data-i18n="footer.contact">Contact</div>
+        <a href="mailto:Jenico@vip.qq.com">Jenico@vip.qq.com</a>
+        <a href="https://cc.jnqj.net" data-i18n="footer.c_forum_label">Powered by</a>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>©️ 金牛论坛®️ 版权所有。 | ©️ JNQJ.net All Right.</p>
+      <p>联系邮箱：Jenico@vip.qq.com</p>
+      <p>备案号：<a href="https://beian.miit.gov.cn" target="_blank" rel="noopener">粤ICP备20023262号</a></p>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="authModal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <button class="modal-close" id="authClose" aria-label="Close">✕</button>
+    <div class="modal-head">
+      <svg viewBox="0 0 120 120" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 104 V54 C18 27 40 12 60 12 C80 12 102 27 102 54 V104"/><path d="M45 51 C36.5 45.5 32.5 35 34.5 26.5 C43 29 49 37 51 45.5"/><path d="M75 51 C83.5 45.5 87.5 35 85.5 26.5 C77 29 71 37 69 45.5"/><path d="M60 41 L73.5 49.5 V67.5 L60 79.5 L46.5 67.5 V49.5 Z"/><path d="M54 69.5 Q60 74 66 69.5"/></g></svg>
+      <h2 class="modal-title" id="authTitle" data-i18n="auth.title">Sign in to continue</h2>
+      <p class="modal-sub" data-i18n="auth.sub">Jinniu ID or e-mail verification code</p>
+    </div>
+    <div class="auth-tabs" role="tablist">
+      <button class="auth-tab active" id="tabJnid" role="tab" data-i18n="auth.tab_jnid">Jinniu ID</button>
+      <button class="auth-tab" id="tabEmail" role="tab" data-i18n="auth.tab_email">E-mail code</button>
+    </div>
+    <div class="auth-pane active" id="paneJnid" role="tabpanel">
+      <button class="btn btn-gold jnid-btn" id="jnidBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
+        <span data-i18n="auth.jnid_btn">Continue with Jinniu ID</span>
+      </button>
+      <p class="auth-note" data-i18n="auth.jnid_note">You will be redirected to id.jnqj.net…</p>
+    </div>
+    <div class="auth-pane" id="paneEmail" role="tabpanel">
+      <div class="field" id="emailField">
+        <label for="authEmail" data-i18n="auth.email_label">E-mail address</label>
+        <div class="field-row">
+          <input type="email" id="authEmail" data-i18n-ph="auth.email_ph" placeholder="you@example.com" autocomplete="email">
+          <button class="btn btn-ghost" id="sendCodeBtn" data-i18n="auth.send_code">Send code</button>
+        </div>
+      </div>
+      <div class="field" id="codeField" style="display:none">
+        <label for="authCode" data-i18n="auth.code_label">Verification code</label>
+        <input type="text" id="authCode" class="mono" inputmode="numeric" maxlength="6" data-i18n-ph="auth.code_ph" placeholder="6-digit code" autocomplete="one-time-code">
+      </div>
+      <p class="auth-msg" id="authMsg" role="status"></p>
+      <button class="btn btn-primary" id="verifyBtn" style="width:100%" disabled data-i18n="auth.verify">Verify &amp; sign in</button>
+    </div>
+    <p class="auth-note" data-i18n="auth.terms">By continuing you agree to the Jinniu Forum terms of service.</p>
+  </div>
+</div>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/ota.js"></script>
+<script>
+  // TOC scroll-spy (decorative only)
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll(".docs-toc a"));
+    var targets = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+    function onScroll() {
+      var pos = window.scrollY + 120;
+      var idx = 0;
+      targets.forEach(function (tg, i) { if (tg && tg.offsetTop <= pos) idx = i; });
+      links.forEach(function (a, i) { a.classList.toggle("active", i === idx); });
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  })();
+</script>
+</body>
+</html>

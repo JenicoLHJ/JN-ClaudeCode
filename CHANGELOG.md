@@ -1,0 +1,17 @@
+# Changelog — JN-ClaudeCode
+
+All notable changes to this project are documented here.
+Releases double as the OTA upgrade channel (see `scripts/release.sh`).
+
+## [1.0.0] — 2026-12-30
+
+### Added
+- Official website for 金牛ClaudeCode (cc.jnqj.net): Anthropic-inspired
+  cream & gold-thread flat design, golden-ratio responsive layout.
+- 12-language i18n (default English) with strict key parity — no mixed languages.
+- Login gate: 金牛ID OAuth 2.0 + e-mail verification code (金牛邮箱API).
+- OTA via GitHub Releases: 60-second heartbeat monitor (server-cached, ETag),
+  update banner, release assets as upgrade artifacts.
+- `jncc` client CLI: status / install / enable Claude Code / OTA self-update.
+- Brand logo: golden bull + routing gateway emblem (thin-line flat SVG).
+- Release pipeline: source backup to GitHub + Release + OTA push in one command.

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="JN-ClaudeCode golden bull gateway emblem">
+  <g stroke="#B08D3E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- routing gateway arch -->
+    <path d="M18 104 V54 C18 27 40 12 60 12 C80 12 102 27 102 54 V104"/>
+    <path d="M18 104 H102" stroke-opacity="0.55"/>
+    <!-- bull horns -->
+    <path d="M45 51 C36.5 45.5 32.5 35 34.5 26.5 C43 29 49 37 51 45.5"/>
+    <path d="M75 51 C83.5 45.5 87.5 35 85.5 26.5 C77 29 71 37 69 45.5"/>
+    <!-- bull face -->
+    <path d="M60 41 L73.5 49.5 V67.5 L60 79.5 L46.5 67.5 V49.5 Z"/>
+    <!-- muzzle -->
+    <path d="M54 69.5 Q60 74 66 69.5"/>
+    <!-- routing branches under the gateway -->
+    <path d="M60 104 L40 111" stroke-opacity="0.75"/>
+    <path d="M60 104 V111" stroke-opacity="0.75"/>
+    <path d="M60 104 L80 111" stroke-opacity="0.75"/>
+  </g>
+  <g fill="#B08D3E">
+    <circle cx="54.3" cy="58" r="1.9"/>
+    <circle cx="65.7" cy="58" r="1.9"/>
+    <circle cx="40" cy="112" r="2.6"/>
+    <circle cx="60" cy="112.6" r="2.6"/>
+    <circle cx="80" cy="112" r="2.6"/>
+  </g>
+</svg>

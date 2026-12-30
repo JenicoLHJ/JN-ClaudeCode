@@ -1,0 +1,13 @@
+# ── Secrets & local credentials (NEVER commit) ──────────────────
+tools/ftp.json
+site/api/config.php
+site/api/cache/
+site/api/debug/
+*.log
+
+# ── Build artifacts ──────────────────────────────────────────────
+dist/
+*.zip
+.DS_Store
+Thumbs.db
+node_modules/

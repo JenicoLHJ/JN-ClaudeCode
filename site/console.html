@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#FAF9F5">
+<meta name="robots" content="noindex">
+<meta name="description" content="Your JN-ClaudeCode console.">
+<title>Console · JN-ClaudeCode</title>
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="console">
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="index.html" aria-label="JN-ClaudeCode">
+      <svg viewBox="0 0 120 120" fill="none" aria-hidden="true"><g stroke="#B08D3E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 104 V54 C18 27 40 12 60 12 C80 12 102 27 102 54 V104"/><path d="M45 51 C36.5 45.5 32.5 35 34.5 26.5 C43 29 49 37 51 45.5"/><path d="M75 51 C83.5 45.5 87.5 35 85.5 26.5 C77 29 71 37 69 45.5"/><path d="M60 41 L73.5 49.5 V67.5 L60 79.5 L46.5 67.5 V49.5 Z"/><path d="M54 69.5 Q60 74 66 69.5"/></g><g fill="#B08D3E"><circle cx="54.3" cy="58" r="2.4"/><circle cx="65.7" cy="58" r="2.4"/></g></svg>
+      <span>
+        <span class="brand-name"><b data-i18n="brand.name">JN-ClaudeCode</b></span>
+        <span class="brand-sub" data-i18n="brand.tagline">Claude Code Gateway</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a class="nav-link" href="index.html" data-i18n="nav.home">Home</a>
+      <a class="nav-link" href="docs.html" data-i18n="nav.docs">Docs</a>
+      <a class="nav-link" href="index.html#download" data-i18n="nav.download">Download</a>
+      <a class="nav-link" href="console.html" data-i18n="nav.console">Console</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="lang" id="langWrap">
+        <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+          <span id="langCurrent">English</span>
+        </button>
+        <div class="lang-menu" id="langMenu" role="menu"></div>
+      </div>
+      <span id="navAuthSlot">
+        <button class="btn btn-ghost btn-sm" id="navSignIn" data-i18n="nav.login">Sign in</button>
+      </span>
+      <button class="nav-burger" id="navBurger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="drawer" id="drawer" aria-label="Mobile menu">
+  <button class="drawer-close" id="drawerClose" aria-label="Close">✕</button>
+  <a href="index.html" data-i18n="nav.home">Home</a>
+  <a href="docs.html" data-i18n="nav.docs">Docs</a>
+  <a href="index.html#download" data-i18n="nav.download">Download</a>
+  <a href="console.html" data-i18n="nav.console">Console</a>
+  <a href="#" id="drawerSignIn" data-i18n="nav.login">Sign in</a>
+</aside>
+
+<main>
+  <!-- Gate: shown while signed out -->
+  <section class="section" id="gateView">
+    <div class="container gate">
+      <div class="gate-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3M12 14v3"/></svg>
+      </div>
+      <h1 class="section-title" data-i18n="console.gate_title">Sign-in required</h1>
+      <p class="section-sub" data-i18n="console.gate_sub">Sign in with your Jinniu ID…</p>
+      <div class="hero-ctas" style="justify-content:center">
+        <button class="btn btn-gold btn-lg" id="gateSignIn" data-i18n="console.gate_btn">Sign in now</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dashboard: shown once signed in -->
+  <section class="section" id="dashView" style="display:none">
+    <div class="container">
+      <div class="section-head" style="margin-bottom:var(--sp-4)">
+        <span class="eyebrow">JN-ClaudeCode</span>
+        <h1 class="section-title" style="font-size:clamp(26px,20px+1.6vw,36px)"><span data-i18n="console.welcome">Welcome</span><span id="welcomeName"></span></h1>
+        <div class="rule-diamond"><i></i></div>
+      </div>
+      <div class="console-grid">
+        <div>
+          <div class="panel">
+            <h2 class="panel-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+              <span data-i18n="console.account">Account</span>
+            </h2>
+            <div class="user-row">
+              <div class="user-avatar" id="userAvatar">J</div>
+              <div>
+                <div class="user-name" id="userName">—</div>
+                <div class="user-meta" id="userMeta">—</div>
+              </div>
+            </div>
+            <dl class="kv" style="margin-top:var(--sp-3)">
+              <dt data-i18n="console.method">Sign-in method</dt><dd id="kvMethod">—</dd>
+              <dt data-i18n="console.since">Member since</dt><dd id="kvSince">—</dd>
+              <dt data-i18n="console.last_login">Last sign-in</dt><dd id="kvLast">—</dd>
+            </dl>
+          </div>
+
+          <div class="panel">
+            <h2 class="panel-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h7M15 18h5"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="13" cy="18" r="2"/></svg>
+              <span data-i18n="console.config_title">Claude Code configuration generator</span>
+            </h2>
+            <div class="field">
+              <label for="cfgProvider" data-i18n="console.provider">Provider</label>
+              <select id="cfgProvider" class="select">
+                <option value="anthropic" data-i18n="console.provider_anthropic">Anthropic official</option>
+                <option value="custom" data-i18n="console.provider_custom">Custom gateway</option>
+              </select>
+            </div>
+            <div class="field" id="cfgUrlField" style="display:none">
+              <label for="cfgUrl">ANTHROPIC_BASE_URL</label>
+              <input type="text" id="cfgUrl" placeholder="https://your-gateway.example.com" autocomplete="off">
+            </div>
+            <div class="field" id="cfgTokenField" style="display:none">
+              <label for="cfgToken">ANTHROPIC_AUTH_TOKEN</label>
+              <input type="password" id="cfgToken" placeholder="sk-…" autocomplete="off">
+            </div>
+            <button class="btn btn-ghost" id="cfgGenBtn" data-i18n="console.gen">Generate config</button>
+            <pre class="codeblock" id="cfgOut" style="display:none;margin-top:var(--sp-2)"><code id="cfgCode"></code><button class="copy-btn" id="cfgCopyBtn" data-i18n="console.copy">Copy</button></pre>
+            <p class="auth-note" style="text-align:start;margin-top:var(--sp-2)" data-i18n="console.config_note">Paste the generated config…</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="panel">
+            <h2 class="panel-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h4l2.5-6 3 12L16 12h4"/></svg>
+              <span data-i18n="console.ota_title">OTA status</span>
+            </h2>
+            <dl class="kv">
+              <dt data-i18n="console.current_version">Current version</dt><dd id="otaCur">v—</dd>
+              <dt data-i18n="console.latest_version">Latest version</dt><dd id="otaLat">—</dd>
+            </dl>
+            <div style="margin-top:var(--sp-2);display:flex;gap:var(--sp-2);align-items:center">
+              <button class="btn btn-ghost btn-sm" id="otaCheckBtn" data-i18n="console.check_now">Check now</button>
+              <span class="pulse" aria-hidden="true"></span>
+            </div>
+            <h3 class="panel-title" style="font-size:var(--fs-sm);margin-top:var(--sp-3);margin-bottom:var(--sp-2)">
+              <span data-i18n="console.feed_title">Heartbeat feed</span>
+            </h3>
+            <div class="feed" id="otaFeed"></div>
+          </div>
+
+          <div class="panel">
+            <h2 class="panel-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
+              <span data-i18n="console.download_title">Downloads &amp; version</span>
+            </h2>
+            <div style="display:flex;flex-direction:column;gap:var(--sp-1);align-items:flex-start">
+              <a class="btn btn-ghost btn-sm" href="https://github.com/JenicoLHJ/JN-ClaudeCode/releases" target="_blank" rel="noopener">GitHub Releases</a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/JenicoLHJ/JN-ClaudeCode" target="_blank" rel="noopener">GitHub</a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/farion1231/cc-switch/releases/latest" target="_blank" rel="noopener">CC Switch</a>
+              <button class="btn-text" id="logoutBtn" data-i18n="console.logout_btn" style="margin-top:var(--sp-1)">Sign out</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <svg viewBox="0 0 120 120" fill="none" aria-hidden="true" style="width:26px;height:26px"><g stroke="#B08D3E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 104 V54 C18 27 40 12 60 12 C80 12 102 27 102 54 V104"/><path d="M45 51 C36.5 45.5 32.5 35 34.5 26.5 C43 29 49 37 51 45.5"/><path d="M75 51 C83.5 45.5 87.5 35 85.5 26.5 C77 29 71 37 69 45.5"/><path d="M60 41 L73.5 49.5 V67.5 L60 79.5 L46.5 67.5 V49.5 Z"/><path d="M54 69.5 Q60 74 66 69.5"/></g><g fill="#B08D3E"><circle cx="54.3" cy="58" r="2.4"/><circle cx="65.7" cy="58" r="2.4"/></g></svg>
+          <span class="brand-name"><b data-i18n="brand.name">JN-ClaudeCode</b></span>
+        </a>
+        <p class="footer-desc" data-i18n="footer.brand_desc">The Claude Code gateway from Jinniu Forum…</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title" data-i18n="footer.product">Product</div>
+        <a href="index.html#download" data-i18n="nav.download">Download</a>
+        <a href="docs.html" data-i18n="footer.r_docs">Documentation</a>
+        <a href="console.html" data-i18n="nav.console">Console</a>
+        <a href="https://github.com/JenicoLHJ/JN-ClaudeCode/releases" target="_blank" rel="noopener">GitHub Releases · OTA</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title" data-i18n="footer.resources">Resources</div>
+        <a href="https://github.com/farion1231/cc-switch" target="_blank" rel="noopener" data-i18n="footer.r_ccswitch">CC Switch official site</a>
+        <a href="https://id.jnqj.net" target="_blank" rel="noopener" data-i18n="footer.r_id">Jinniu ID</a>
+        <a href="https://mail.jnqj.net" target="_blank" rel="noopener" data-i18n="footer.r_mail">Jinniu Mail API</a>
+        <a href="https://github.com/JenicoLHJ/JN-ClaudeCode" target="_blank" rel="noopener" data-i18n="footer.r_github">GitHub repository</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title" data-i18n="footer.contact">Contact</div>
+        <a href="mailto:Jenico@vip.qq.com">Jenico@vip.qq.com</a>
+        <a href="https://cc.jnqj.net" data-i18n="footer.c_forum_label">Powered by</a>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>©️ 金牛论坛®️ 版权所有。 | ©️ JNQJ.net All Right.</p>
+      <p>联系邮箱：Jenico@vip.qq.com</p>
+      <p>备案号：<a href="https://beian.miit.gov.cn" target="_blank" rel="noopener">粤ICP备20023262号</a></p>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="authModal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <button class="modal-close" id="authClose" aria-label="Close">✕</button>
+    <div class="modal-head">
+      <svg viewBox="0 0 120 120" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 104 V54 C18 27 40 12 60 12 C80 12 102 27 102 54 V104"/><path d="M45 51 C36.5 45.5 32.5 35 34.5 26.5 C43 29 49 37 51 45.5"/><path d="M75 51 C83.5 45.5 87.5 35 85.5 26.5 C77 29 71 37 69 45.5"/><path d="M60 41 L73.5 49.5 V67.5 L60 79.5 L46.5 67.5 V49.5 Z"/><path d="M54 69.5 Q60 74 66 69.5"/></g></svg>
+      <h2 class="modal-title" id="authTitle" data-i18n="auth.title">Sign in to continue</h2>
+      <p class="modal-sub" data-i18n="auth.sub">Jinniu ID or e-mail verification code</p>
+    </div>
+    <div class="auth-tabs" role="tablist">
+      <button class="auth-tab active" id="tabJnid" role="tab" data-i18n="auth.tab_jnid">Jinniu ID</button>
+      <button class="auth-tab" id="tabEmail" role="tab" data-i18n="auth.tab_email">E-mail code</button>
+    </div>
+    <div class="auth-pane active" id="paneJnid" role="tabpanel">
+      <button class="btn btn-gold jnid-btn" id="jnidBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
+        <span data-i18n="auth.jnid_btn">Continue with Jinniu ID</span>
+      </button>
+      <p class="auth-note" data-i18n="auth.jnid_note">You will be redirected to id.jnqj.net…</p>
+    </div>
+    <div class="auth-pane" id="paneEmail" role="tabpanel">
+      <div class="field" id="emailField">
+        <label for="authEmail" data-i18n="auth.email_label">E-mail address</label>
+        <div class="field-row">
+          <input type="email" id="authEmail" data-i18n-ph="auth.email_ph" placeholder="you@example.com" autocomplete="email">
+          <button class="btn btn-ghost" id="sendCodeBtn" data-i18n="auth.send_code">Send code</button>
+        </div>
+      </div>
+      <div class="field" id="codeField" style="display:none">
+        <label for="authCode" data-i18n="auth.code_label">Verification code</label>
+        <input type="text" id="authCode" class="mono" inputmode="numeric" maxlength="6" data-i18n-ph="auth.code_ph" placeholder="6-digit code" autocomplete="one-time-code">
+      </div>
+      <p class="auth-msg" id="authMsg" role="status"></p>
+      <button class="btn btn-primary" id="verifyBtn" style="width:100%" disabled data-i18n="auth.verify">Verify &amp; sign in</button>
+    </div>
+    <p class="auth-note" data-i18n="auth.terms">By continuing you agree to the Jinniu Forum terms of service.</p>
+  </div>
+</div>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/ota.js"></script>
+<script src="assets/js/console.js"></script>
+</body>
+</html>
