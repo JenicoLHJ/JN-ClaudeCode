@@ -76,8 +76,7 @@ DIST="$ROOT/dist"
 mkdir -p "$DIST"
 ZIP="$DIST/JN-ClaudeCode-$TAG.zip"
 rm -f "$ZIP"
-zip -rq "$ZIP" site client README.md README.zh-CN.md LICENSE CHANGELOG.md version.json scripts docs 2>/dev/null \
-  || zip -rq "$ZIP" site client README.md LICENSE CHANGELOG.md version.json scripts
+zip -rq "$ZIP" site client scripts README.md README.zh-CN.md LICENSE CHANGELOG.md version.json -x 'site/api/config.php' -x 'site/api/cache/*'
 echo "artifact: $ZIP ($(du -h "$ZIP" | cut -f1))"
 
 BODY="$(python3 -c "import json,sys; print(json.dumps({'tag_name': sys.argv[1], 'name': sys.argv[1], 'body': sys.argv[2], 'draft': False, 'prerelease': False}))" "$TAG" "$NOTES")"
