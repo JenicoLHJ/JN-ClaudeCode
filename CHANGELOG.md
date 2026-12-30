@@ -3,6 +3,11 @@
 All notable changes to this project are documented here.
 Releases double as the OTA upgrade channel (see `scripts/release.sh`).
 
+## [1.0.1] — 2026-12-30
+
+### Changed
+- OTA channel verification release: end-to-end pipeline test (backup + tag + release artifact)
+
 ## [1.0.0] — 2026-12-30
 
 ### Added

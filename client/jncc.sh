@@ -15,7 +15,7 @@ set -euo pipefail
 
 REPO="JenicoLHJ/JN-ClaudeCode"
 CC_REPO="farion1231/cc-switch"
-VERSION="1.0.0"            # kept in sync with version.json by scripts/release.sh
+VERSION="1.0.1"            # kept in sync with version.json by scripts/release.sh
 GH_API="https://api.github.com"
 HEARTBEAT_SECONDS=60       # OTA heartbeat interval (spec: 60 s)
 JNCC_BIN_DIR="${JNCC_BIN_DIR:-$HOME/.local/bin}"
