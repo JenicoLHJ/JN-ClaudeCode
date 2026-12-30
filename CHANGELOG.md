@@ -3,6 +3,11 @@
 All notable changes to this project are documented here.
 Releases double as the OTA upgrade channel (see `scripts/release.sh`).
 
+## [1.0.2] — 2026-12-30
+
+### Changed
+- Session-gated download gateway (api/download.php), cc-switch asset matching (.msi/.dmg/x86_64.AppImage), gated download buttons, live message re-translation on language switch
+
 ## [1.0.1] — 2026-12-30
 
 ### Changed

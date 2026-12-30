@@ -326,6 +326,17 @@
     }
   }
 
+  /* ---------- gated links (downloads need a session) ---------- */
+  function bindGated() {
+    document.addEventListener("click", function (e) {
+      var a = e.target && e.target.closest ? e.target.closest("a[data-gated]") : null;
+      if (!a) return;
+      if (session) return; /* signed in → api/download.php 302s to the real asset */
+      e.preventDefault();
+      openModal();
+    });
+  }
+
   /* ---------- active nav ---------- */
   function markActiveNav() {
     var page = document.body.dataset.page;
@@ -342,6 +353,7 @@
     bindLang();
     bindDrawer();
     bindAuth();
+    bindGated();
     markActiveNav();
     JNI18N.init().then(function () {
       buildLangMenu();

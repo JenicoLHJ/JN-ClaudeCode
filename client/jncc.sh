@@ -15,7 +15,7 @@ set -euo pipefail
 
 REPO="JenicoLHJ/JN-ClaudeCode"
 CC_REPO="farion1231/cc-switch"
-VERSION="1.0.1"            # kept in sync with version.json by scripts/release.sh
+VERSION="1.0.2"            # kept in sync with version.json by scripts/release.sh
 GH_API="https://api.github.com"
 HEARTBEAT_SECONDS=60       # OTA heartbeat interval (spec: 60 s)
 JNCC_BIN_DIR="${JNCC_BIN_DIR:-$HOME/.local/bin}"
@@ -96,7 +96,7 @@ cmd_install() {
       if [ "$arch" = "arm64" ]; then
         url=$(api_assets "$CC_REPO" | grep -Ei 'macos.*(arm64|aarch64|universal).*\.dmg' | head -1 || true)
       fi
-      [ -z "$url" ] && url=$(api_assets "$CC_REPO" | grep -Ei 'macos.*(x64|intel|universal).*\.dmg' | head -1 || true)
+      [ -z "$url" ] && url=$(api_assets "$CC_REPO" | grep -Ei 'macos.*\.dmg' | head -1 || true)
       [ -z "$url" ] && url=$(api_assets "$CC_REPO" | grep -Ei '\.dmg' | head -1 || true)
       [ -n "$url" ] || die "No macOS .dmg asset found in $tag — download manually"
       info "Downloading $(basename "$url")…"
@@ -111,9 +111,10 @@ cmd_install() {
       cp -R "$app" "$dest" && ok "Installed $dest"
       ;;
     Linux)
-      url=$(api_assets "$CC_REPO" | grep -Ei 'linux.*(arm64|aarch64).*\.AppImage' | head -1 || true)
-      if [ "$arch" = "x86_64" ]; then
-        url=$(api_assets "$CC_REPO" | grep -Ei 'linux.*(x64|amd64).*\.AppImage' | head -1 || true)
+      if [ "$arch" = "aarch64" ] || [ "$arch" = "arm64" ]; then
+        url=$(api_assets "$CC_REPO" | grep -Ei 'linux.*(arm64|aarch64).*\.appimage' | head -1 || true)
+      elif [ "$arch" = "x86_64" ]; then
+        url=$(api_assets "$CC_REPO" | grep -Ei 'linux.*(x86_64|x64|amd64).*\.appimage' | head -1 || true)
       fi
       [ -z "$url" ] && url=$(api_assets "$CC_REPO" | grep -Ei '\.AppImage' | head -1 || true)
       [ -z "$url" ] && url=$(api_assets "$CC_REPO" | grep -Ei '\.deb' | head -1 || true)
