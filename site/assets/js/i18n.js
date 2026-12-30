@@ -27,18 +27,12 @@
   var current = DEFAULT;
   var dict = {};
 
+  /* Default language is English (per specification): the first visit always
+     starts in English; only an explicit user choice is remembered. */
   function detect() {
     var saved = null;
     try { saved = localStorage.getItem("jn-lang"); } catch (e) {}
     if (saved && LANGS.some(function (l) { return l.code === saved; })) return saved;
-    var nav = String(navigator.language || "en").toLowerCase();
-    for (var i = 0; i < LANGS.length; i++) {
-      if (LANGS[i].code.toLowerCase() === nav) return LANGS[i].code;
-    }
-    var prefix = nav.split("-")[0];
-    for (var j = 0; j < LANGS.length; j++) {
-      if (LANGS[j].code.toLowerCase().split("-")[0] === prefix) return LANGS[j].code;
-    }
     return DEFAULT;
   }
 

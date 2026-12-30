@@ -7,7 +7,7 @@ param([string]$Command = "status")
 
 $Repo = "JenicoLHJ/JN-ClaudeCode"
 $CcRepo = "farion1231/cc-switch"
-$Version = "1.0.2"
+$Version = "1.0.3"
 $HeartbeatSeconds = 60
 $GH = "https://api.github.com"
 $Headers = @{ "User-Agent" = "jncc/$Version"; "Accept" = "application/vnd.github+json" }

@@ -139,7 +139,7 @@ function jn_debug_log(string $name, string $line): void
 function mail_html(string $code): string
 {
     $c = htmlspecialchars($code, ENT_QUOTES, "UTF-8");
-    return '<div style="font-family:Georgia,'Songti SC',serif;background:#FAF9F5;padding:32px 16px;">'
+    return '<div style="font-family:Georgia,serif;background:#FAF9F5;padding:32px 16px;">'
         . '<div style="max-width:520px;margin:0 auto;background:#FFFDF7;border:1px solid rgba(176,141,62,.35);border-radius:8px;padding:34px;">'
         . '<div style="text-align:center;color:#B08D3E;font-size:13px;letter-spacing:.22em;">金牛ClaudeCode · JN-ClaudeCode</div>'
         . '<h1 style="font-weight:400;color:#1C1A17;font-size:22px;text-align:center;margin:18px 0 4px;">登录验证码</h1>'

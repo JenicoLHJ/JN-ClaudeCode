@@ -3,6 +3,11 @@
 All notable changes to this project are documented here.
 Releases double as the OTA upgrade channel (see `scripts/release.sh`).
 
+## [1.0.3] — 2026-12-30
+
+### Changed
+- Fix PHP mail template quoting (parse error guard), default language is English on first visit
+
 ## [1.0.2] — 2026-12-30
 
 ### Changed
